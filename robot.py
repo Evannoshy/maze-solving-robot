@@ -1,8 +1,5 @@
 from math import degrees
 from math import cos, sin, radians
-from time import sleep
-from controller import choose_wheel_speeds
-import turtle
 
 
 def move_forward(position, speed, duration):
@@ -48,50 +45,3 @@ def robot_step(x, y, heading, left_speed, right_speed, wheel_spacing, dt):
 
 def front_distance(robot_x, wall_x):
     return wall_x - robot_x
-
-
-def run_simulation():
-    screen = turtle.Screen()
-    screen.setup(760, 400)
-    screen.title("Robot practice - stop before the wall")
-    screen.tracer(0)
-
-    robot = turtle.Turtle()
-    robot.shape("classic")
-
-    x, y, heading = 0, 0, 0
-    wall_x = 60
-    dt = 0.02
-
-    wall = turtle.Turtle()
-    wall.hideturtle()
-    wall.penup()
-    wall.goto(wall_x * 5, -100)
-    wall.pendown()
-    wall.goto(wall_x * 5, 100)
-    screen.update()
-
-    for step in range(200):
-        distance = front_distance(x, wall_x)
-        left_speed, right_speed = choose_wheel_speeds(distance)
-
-        if left_speed == 0 and right_speed == 0:
-            break
-
-        x, y, heading = robot_step(
-            x, y, heading, left_speed, right_speed, 12, dt
-        )
-
-        robot.goto(x * 5, y * 5)
-        robot.setheading(heading)
-        screen.update()
-        sleep(dt)
-
-    print("Final position:", x)
-    print("Gap to wall:", front_distance(x, wall_x))
-    turtle.done()
-
-
-# This runs the animation when you run this file directly.
-if __name__ == "__main__":
-    run_simulation()

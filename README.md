@@ -17,7 +17,7 @@ python -m venv .venv
 Run the step-by-step implementation:
 
 ```powershell
-.\.venv\Scripts\python.exe .\practice.py
+.\.venv\Scripts\python.exe .\simulation.py
 ```
 
 An animation window opens. Let the simulation finish and print its results before closing the window.
@@ -26,24 +26,29 @@ An animation window opens. Let the simulation finish and print its results befor
 
 | File | Purpose |
 | --- | --- |
-| `practice.py` | Movement functions and the main wall-stopping animation. The other examples reuse these functions. |
+| `robot.py` | Movement, heading, wheel-speed, and distance calculations. |
+| `simulation.py` | The main wall-stopping animation, using the movement functions. Run this to watch the robot. |
 | `controller.py` | The original rule-based controller: move forward above 10 cm, otherwise stop. |
-| `ml_practice.py` | Reinforcement-learning exercises: rewards, training steps, a Q-table, action selection, score updates, and targets. |
-| `wheel_motion.py` | Calculates centre travel, turn duration, and turning angle using the movement functions. |
-| `robot_sim.py` | Animates forward movement, a left turn, and another forward movement with ordinary loops. |
-| `wall_sensor_sim.py` | A wall-sensor example that measures from the robot's front rather than its centre. |
+| `learning.py` | Your reinforcement-learning helpers: rewards, training steps, Q-table, action selection, score updates, and targets. |
+| `archive/` | The three earlier demonstrations, kept for reference. |
 
-Run another example by replacing `practice.py` in the command with its filename.
+The main folder contains the code we will continue building on. The earlier examples are available from the project folder with these commands:
+
+```powershell
+.\.venv\Scripts\python.exe -m archive.robot_sim
+.\.venv\Scripts\python.exe -m archive.wall_sensor_sim
+.\.venv\Scripts\python.exe -m archive.wheel_motion
+```
 
 Headings and turn rates use degrees and degrees per second. The trigonometry inside `move_at_heading` converts degrees to radians when needed. Distances use centimetres and durations use seconds.
 
-Each animation is inside a `run_simulation` function. The `if __name__ == "__main__"` line runs it when the file is launched directly. Importing a movement function for a training exercise does not open an animation window.
+The main animation in `simulation.py` is inside a `run_simulation` function. The `if __name__ == "__main__"` line runs it when the file is launched directly. Importing movement functions from `robot.py` or ML helpers from `learning.py` does not open an animation window.
 
 ## Next: reinforcement learning
 
 The first learning task will be a small Q-learning controller for moving toward a wall and stopping. It will receive a distance reading, choose between moving and stopping, and receive a reward. The existing controller will remain the rule-based baseline for comparison.
 
-The reward function, training step, Q-table, action selection, score update, and target calculation are implemented in `ml_practice.py`. The next exercise is connecting one experience to a Q-table update; the full training loop is still to come.
+The reward function, training step, Q-table, action selection, score update, and target calculation are implemented in `learning.py`. The next exercise is connecting one experience to a Q-table update; the full training loop is still to come.
 
 ## Progress
 

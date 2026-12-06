@@ -1,6 +1,6 @@
 from time import sleep
 from controller import choose_wheel_speeds
-from practice import centre_speed, move_forward
+from robot import centre_speed, move_forward
 import turtle
 
 

@@ -1,4 +1,4 @@
-from practice import centre_speed, turn_rate, update_heading
+from robot import centre_speed, turn_rate, update_heading
 
 
 def calculate_turn_duration(left_speed, right_speed, wheel_spacing, target_angle):

@@ -1,5 +1,5 @@
 from time import sleep
-from practice import robot_step, turn_rate
+from robot import robot_step, turn_rate
 import turtle
 
 
