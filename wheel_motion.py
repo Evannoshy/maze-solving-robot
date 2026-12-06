@@ -1,28 +1,33 @@
-"""Lesson 1: predict wheel motion, assuming ideal rolling without slipping."""
+from practice import centre_speed, turn_rate, update_heading
 
-from math import degrees
-from math import pi
-# Change these three values to try a different movement.
-left_speed = -10       # cm/s; negative means backward
-right_speed = 10       # cm/s
-duration = 0.942         # seconds
 
-# This matches the robot in the wheel demo.
-wheel_spacing = 12    # cm between the left and right wheels
+def calculate_turn_duration(left_speed, right_speed, wheel_spacing, target_angle):
+    turn_rate_calculations = turn_rate(left_speed, right_speed, wheel_spacing)
+    duration = target_angle / turn_rate_calculations
+    return duration
 
-target_angle = pi / 2  # 90 degrees, expressed in radians
-turn_rate = (right_speed - left_speed) / wheel_spacing
-duration = target_angle / turn_rate
 
-# The average wheel speed gives the speed of the robot's centre.
-centre_speed = (left_speed + right_speed) / 2
-centre_travel = centre_speed * duration
+def run_calculations():
+    left_speed = -10
+    right_speed = 10
+    wheel_spacing = 12
+    target_angle = 90
 
-# The wheel-speed difference determines how quickly the robot turns.
-turn_rate = (right_speed - left_speed) / wheel_spacing  # radians/second
-turn_angle = degrees(turn_rate * duration)
+    duration = calculate_turn_duration(
+        left_speed, right_speed, wheel_spacing, target_angle
+    )
 
-print(f"Centre speed: {centre_speed:.2f} cm/s")
-print(f"Signed travel along the centre's path: {centre_travel:.2f} cm")
-print(f"Turn angle: {turn_angle:.2f} degrees")
-print("Positive turn = left; negative turn = right.")
+    speed = centre_speed(left_speed, right_speed)
+    centre_travel = speed * duration
+    turn_rate_calculations = turn_rate(left_speed, right_speed, wheel_spacing)
+    turn_angle = update_heading(0, turn_rate_calculations, duration)
+
+    print("Duration:", duration)
+    print("Centre speed:", speed)
+    print("Centre travel:", centre_travel)
+    print("Turn angle:", turn_angle)
+    print("Positive turn = left; negative turn = right.")
+
+
+if __name__ == "__main__":
+    run_calculations()
