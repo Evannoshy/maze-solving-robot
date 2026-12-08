@@ -1,213 +1,190 @@
-# Maze Solving Robot - 2D
+# Maze-solving robot
 
-A working 2D maze-solving simulation built with small Python functions, dictionaries, explicit conditions, and ordinary loops.
+This started with a Python turtle moving towards a wall. I built it up into a 2D maze simulation while learning Python and Q-learning after CS1101S.
 
-The main solver combines **Q-learning action rankings with explicit exploration/backtracking memory**. It knows the goal coordinate and its ideal simulated cell pose. Its action selector receives local corridor readings and memory, not the global wall map.
+The current solver uses depth-first exploration with backtracking. A Q-table helps choose which unexplored corridor to try first. The robot keeps a visited-cell set and a stack so it can leave dead ends and continue searching.
 
-## Learning report
+## What I learned
 
-[Read my learning journey (PDF)](docs/learning-report.pdf): a first-person account of what I tried, where I got stuck, and what I learned while building the simulation. It follows the progression from wheel motion and Python dictionaries to Q-learning, maze exploration, and questioning what the learned algorithm actually contributes. The 51-page black-and-white report includes nine diagrams from real project data, with all 86 functions and 37 tests explained in reference appendices. It documents revision `27b4c23` and includes fixed source links.
+[Read my learning report (PDF)](docs/learning-report.pdf)
 
-## Demo clips
+I wrote about the parts I got stuck on, including dictionaries, return values, training loops, and understanding what the learning algorithm actually contributes. The report follows the project from the early exercises to the maze solver, with diagrams from actual runs. The function notes and tests are in the appendices.
 
-These are rendered replays of complete runs from the included model, at 0.4 seconds per cell. They use the same maze generator and solver as the interactive simulation; no moves have been removed. Blue shows exploration and orange shows memory backtracking.
+## Demo
 
-**Maze 7001:** 32 moves, 3 backtracks, no collisions (15.8 seconds, including the opening and final pauses).
+Blue is exploration. Orange is backtracking. This complete run takes 32 moves, including 3 backtracks, at 0.4 seconds per cell.
 
-![Maze solver exploring and backtracking to the goal](docs/media/maze-7x7-seed-7001.gif)
+![A complete run through maze 7001](docs/media/maze-7x7-seed-7001.gif)
 
-[Download the MP4](docs/media/maze-7x7-seed-7001.mp4)
+[MP4 version](docs/media/maze-7x7-seed-7001.mp4)
 
 <details>
-<summary>Another maze with more backtracking</summary>
+<summary>A different maze with more backtracking</summary>
 
-**Maze 7004:** 38 moves, 12 backtracks, no collisions (18.2 seconds).
+Seed 7004 takes 38 moves, including 12 backtracks.
 
-![A different maze with more memory backtracking](docs/media/maze-7x7-seed-7004.gif)
+![A run through maze 7004](docs/media/maze-7x7-seed-7004.gif)
 
-[Download the MP4](docs/media/maze-7x7-seed-7004.mp4)
+[MP4 version](docs/media/maze-7x7-seed-7004.mp4)
 
 </details>
 
-To replay these layouts in the interactive window, run `simulation.py --seed 7001` or `simulation.py --seed 7004` with the project Python environment. Normal runs without a seed still generate fresh random mazes.
+Both clips replay the solver's recorded moves from start to goal. They can be reproduced with the seeds shown above.
 
-## Run the maze solver
+## Run it
 
-Open `simulation.py` in VS Code and press **Run Python File**, or run this command from the project folder in PowerShell:
+Python with Tkinter is required. The simulation uses the standard library, so there are no packages to install for a normal run.
+
+From the project folder in Windows PowerShell:
 
 ```powershell
+# Create the environment once
+python -m venv .venv
+
+# Start the simulation
 .\.venv\Scripts\python.exe .\simulation.py
 ```
 
-Each normal launch opens a fresh randomly generated 7 x 7 maze. You do not need to change any code or retrain the model between runs. The optional `--maze` flag still works, but the maze is now the default animation.
+In VS Code, open `simulation.py` and use **Run Python File**.
 
-The robot moves smoothly at **0.4 seconds per cell** so its decisions are easier to follow. Green marks the start, gold marks the goal, blue is exploration, and orange is memory-driven backtracking. The status text shows the current action and decision source. Press Esc or close the window to finish. The entire maze is drawn for the viewer; the controller still receives only local observations.
+Each launch generates a random 7 x 7 maze. The saved Q-table is reused between runs. If `models/maze_q_table.json` is missing, the program trains and saves a replacement.
 
-A saved model is included in `models/maze_q_table.json`. If it is missing, the first launch trains and saves a replacement automatically. Later launches load it without retraining.
+The robot moves at 0.4 seconds per cell. Green marks the start and gold marks the goal. The text below the maze shows the action and whether it came from the learned scores or backtracking. Press Esc or close the window to finish.
 
-### Change the speed
-
-`--delay` is the number of seconds per cell move. A larger value makes the robot slower:
+### Change the run
 
 ```powershell
-# Slower: 0.8 seconds per cell
+# Slow it down further
 .\.venv\Scripts\python.exe .\simulation.py --delay 0.8
 
-# Faster: 0.1 seconds per cell
-.\.venv\Scripts\python.exe .\simulation.py --delay 0.1
-```
-
-### Replay a maze or change its size
-
-The maze seed is printed in the terminal and shown in the window. To replay a layout, use the same `--seed` and `--size`. Omitting `--seed` generates a fresh maze on the next launch.
-
-```powershell
-# Fresh random 10 x 10 maze
+# Generate a larger maze
 .\.venv\Scripts\python.exe .\simulation.py --size 10
 
-# Repeat this specific 7 x 7 layout
+# Replay a particular layout
 .\.venv\Scripts\python.exe .\simulation.py --size 7 --seed 7001
 
-# Choose a start cell, goal cell, and initial heading
-.\.venv\Scripts\python.exe .\simulation.py --size 7 --seed 7001 --start 2 3 --goal 6 6 --heading 90
+# Set the starting pose and goal
+.\.venv\Scripts\python.exe .\simulation.py --seed 7001 --start 2 3 --goal 6 6 --heading 90
+
+# Print the result without opening a window
+.\.venv\Scripts\python.exe .\simulation.py --seed 7001 --headless
 ```
 
-Maze coordinates are zero-based cells, with x increasing right and y increasing up. Each maze action turns toward a chosen corridor and advances one cell. This is an ideal 2D cell-motion model; the room examples retain their centimetre-based movement calculations.
+A larger `--delay` means slower movement. The seed is printed in the terminal and shown in the window. Keep the same size and seed to repeat a layout, or leave out the seed for a fresh run. `--max-moves 200` changes the action limit; the default is four times the number of cells.
 
-## Run without opening a window
+Coordinates start at `(0, 0)` in the bottom-left cell. x increases right and y increases up. Headings are 0, 90, 180, and 270 degrees. Each maze action turns towards a corridor and advances one cell.
 
-```powershell
-.\.venv\Scripts\python.exe .\simulation.py --maze --headless --size 7 --seed 7001
-```
+## How it chooses a route
 
-The command prints the seed, outcome, cell moves, backtracks, and collisions without drawing or waiting for animation. `--max-moves 200` sets a custom action budget; by default it is four times the number of cells.
+At each cell, the default solver:
 
-## What learning does, and what memory does
+1. Reads the open directions around the robot.
+2. Removes directions leading to cells it has already visited.
+3. Uses the Q-values to choose among the remaining directions.
+4. Returns to the parent cell on its stack when there are no new directions to explore.
 
-The Q-table has 144 possible states. A state contains:
+The Q-table has 144 states. Each state records four open/blocked directions and two goal directions: ahead, behind, or aligned; and left, right, or aligned. Sensor readings reach up to three cells, but the table keeps just the open/blocked part.
 
-1. Whether the front, left, right, and back corridors are open.
-2. Whether the goal is ahead, behind, or aligned with the robot.
-3. Whether the goal is to the left, right, or aligned with the robot.
+The simulation gives the robot exact coordinates and a known goal. The decision helper receives local readings and route memory. The window draws the whole map so a person can follow the run.
 
-Range readings are limited to three cells. Goal direction comes from the known goal coordinate and ideal simulated pose. No global wall layout is passed into the ranking function.
+BFS calculates a shortest route from the full map for comparison. That route is never passed into the controller. Given a complete map and equal move costs, BFS would be enough to find a shortest path. The current solver explores as it goes, and its route can include substantial backtracking.
 
-Q-learning updates scores for `forward`, `left`, `right`, and `back`. The reward is +10 for reaching the goal, -10 for a collision, and otherwise a -0.1 movement cost plus 0.25 times the reduction in Manhattan distance to the goal.
+### Compare the four modes
 
-The default `learned_memory` solver uses those scores to rank **unvisited** open corridors. A visited-cell set and path stack handle dead ends and prevent endless loops. If no unvisited corridor remains, the solver returns to the parent cell. For a connected maze and a sufficient move budget, that exhaustive search supplies completeness; the Q-table controls the exploration order.
-
-The compact local state cannot uniquely identify every place in an arbitrary maze. Accordingly, the pure learned policy can still loop or time out. The benchmark reports that mode separately rather than attributing memory/search success to learning alone.
-
-Blocked directions are filtered using local sensors before a move. Zero wall collisions in these modes is therefore partly a property of the movement guard, not a standalone measure of learning quality.
-
-Compare modes on the same maze by keeping the size and seed fixed:
-
-```powershell
-.\.venv\Scripts\python.exe .\simulation.py --size 7 --seed 7001 --mode learned_memory
-.\.venv\Scripts\python.exe .\simulation.py --size 7 --seed 7001 --mode learned
-.\.venv\Scripts\python.exe .\simulation.py --size 7 --seed 7001 --mode memory
-.\.venv\Scripts\python.exe .\simulation.py --size 7 --seed 7001 --mode goal_memory
-```
-
-| Mode | Corridor order | Backtracking memory |
+| Mode | Which direction comes first? | Uses exploration memory? |
 | --- | --- | --- |
-| `learned_memory` | Learned Q-values | Yes |
-| `learned` | Learned Q-values | No |
-| `memory` | Fixed forward/left/right/back order | Yes |
-| `goal_memory` | Nearest-to-goal neighbor first | Yes |
+| `learned_memory` | Highest Q-value among unvisited open neighbors | Yes |
+| `learned` | Highest Q-value among all open neighbors | No |
+| `memory` | Fixed forward, left, right, back order | Yes |
+| `goal_memory` | Unvisited neighbor closest to the goal by Manhattan distance | Yes |
 
-The two conventional memory modes are baselines. A stronger goal-distance heuristic may outperform the learned ordering; the report includes it for an honest comparison.
-
-## Train and save a model
+Keep the seed and size fixed when comparing them:
 
 ```powershell
-.\.venv\Scripts\python.exe .\learning.py --maze --episodes 10000 --seed 42
+.\.venv\Scripts\python.exe .\simulation.py --seed 7001 --mode learned_memory
+.\.venv\Scripts\python.exe .\simulation.py --seed 7001 --mode learned
+.\.venv\Scripts\python.exe .\simulation.py --seed 7001 --mode memory
+.\.venv\Scripts\python.exe .\simulation.py --seed 7001 --mode goal_memory
 ```
 
-Equivalently, run `maze_learning.py` directly. The default training pool contains 128 generated 5 x 5 mazes with seeds 1000 through 1127. Starts, goals, and headings vary during training. Exploration decreases from 0.6 to 0.1. Episodes stop on reaching the goal, collision, or the move limit.
+## Results
 
-The JSON model includes Q-values, feature names, training settings, and fingerprints of the training layouts. It is validated when loaded. Training with the same settings and seeds is repeatable.
+The saved benchmark runs 100 cases at each size. Every mode gets the same layouts, starting poses, goals, and action limits. The table was trained on 5 x 5 mazes and reused at the larger sizes.
 
-## Evaluate unseen mazes
+| Maze size | Learned + memory | Learned alone | Fixed order + memory | Goal distance + memory |
+| --- | --- | --- | --- | --- |
+| 5 x 5 | 100/100 | 47/100 | 100/100 | 100/100 |
+| 7 x 7 | 100/100 | 28/100 | 100/100 | 100/100 |
+| 10 x 10 | 100/100 | 13/100 | 100/100 | 100/100 |
+
+Memory is doing much of the work here. Different junctions can share the same Q-state, so the learned-only policy can keep repeating itself. With enough moves, the memory-based search visits the reachable cells and can find the goal even with an untrained table.
+
+The learned ordering uses fewer average moves than the fixed-order version in this benchmark. The simple goal-distance heuristic does better on 5 x 5 and 7 x 7; the learned ordering is slightly better on 10 x 10. For example, the 7 x 7 averages are 22.2 moves for learned + memory, 30.5 for fixed order + memory, and 20.0 for goal distance + memory.
+
+All modes filter blocked actions before moving. Their zero-collision results therefore include the effect of that programmed check.
+
+The full results, including failures, timeouts, and route lengths, are in [results/benchmark.json](results/benchmark.json). Mean move counts include failed attempts. The benchmark rejects training seed overlap and identical training wall layouts.
+
+To repeat the benchmark:
 
 ```powershell
 .\.venv\Scripts\python.exe .\benchmark.py --count 100 --sizes 5 7 10 --seed 100000
 ```
 
-This tests 100 seed cases per size, with identical starts, goals, headings, and budgets across all four modes. It rejects overlapping training/test seed ranges and test layouts that duplicate training layouts. The 5 x 5-trained model is reused on 7 x 7 and 10 x 10 mazes without retraining.
+This is still an ideal simulation: there is no sensor noise, wheel slip, or uncertainty about position. The final maze actions use cell moves rather than the earlier wheel-motion calculations. Physical motor control and 3D simulation would need further work.
 
-Results are saved to `results/benchmark.json`, including failures and timeouts, average moves over **all** attempts, successful-path efficiency, collisions, and backtracks. The included report records the checked model's actual results.
+## Train the table again
 
-A full-map BFS computes an ideal shortest route for evaluation only. It is an oracle with more information than the agent; its route is never used to train or steer the solver.
+```powershell
+.\.venv\Scripts\python.exe .\maze_learning.py --episodes 10000 --seed 42
+```
 
-## File guide
+The defaults use 128 generated 5 x 5 layouts with seeds 1000-1127. Starts, goals, and headings vary, and exploration falls from 0.6 to 0.1. Training rewards reaching the goal and making Manhattan-distance progress, with a small cost per move.
 
-| File | Purpose |
+The model file stores scores, feature names, training settings, and layout fingerprints. It is checked when loaded. Training replaces the model file, and benchmarking replaces its output report, so keep a copy before experimenting if you want to preserve the included results.
+
+## Files
+
+| File | What it does |
 | --- | --- |
-| `simulation.py` | Main entry point: a fresh random maze by default; `--wall` and `--navigation` open the earlier demos. |
-| `maze.py` | Maze generation, local sensors, goal-aware states, movement, and the shortest-path evaluation oracle. |
-| `maze_learning.py` | Maze Q-learning, rewards, model validation, and JSON save/load. |
-| `solver.py` | Learned corridor ranking plus explicit exploration/backtracking memory. |
-| `maze_viewer.py` | Draws and replays the solver's validated actions. |
-| `benchmark.py` | Held-out evaluation and baseline comparisons. |
-| `tools/export_demo.py` | Exports complete solver runs as GIF and MP4 demo clips. |
-| `docs/media/` | Demo clips, final frames, and their run summaries. |
-| `learning.py` | Your original wall-stopping and room-navigation learners. |
-| `environment.py` | Your original room sensors, movement, and collisions. |
-| `robot.py`, `controller.py` | The earlier wheel calculations and stopping controllers. |
-| `tests/` | Repeatable checks for both the earlier work and the maze solver. |
-| `models/`, `results/` | Saved Q-table and benchmark report. |
-| `archive/` | Earlier demonstrations kept for reference. |
+| `simulation.py` | Starts the maze or one of the earlier demos |
+| `maze.py` | Generates walls, reads sensors, moves between cells, and calculates the BFS reference |
+| `maze_learning.py` | Trains, saves, and loads the maze Q-table |
+| `solver.py` | Chooses actions and keeps the visited set and path stack |
+| `maze_viewer.py` | Draws the maze and replays the route |
+| `benchmark.py` | Runs the four modes on matching test cases |
+| `robot.py`, `controller.py` | Wheel calculations and stopping controllers |
+| `environment.py`, `learning.py` | Earlier room and wall-stopping exercises |
+| `tests/` | Checks for geometry, learning, saved models, and exploration |
+| `archive/` | Earlier animations and wheel exercises |
+| `tools/export_demo.py` | Exports GIF and MP4 clips |
+| `models/`, `results/`, `docs/` | Saved table, benchmark data, report, and clips |
 
-## Export your own demo clips
-
-The simulation itself uses Python's standard library. Exporting GIF and MP4 files needs two optional packages:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
-.\.venv\Scripts\python.exe .\tools\export_demo.py --size 7 --seed 7001
-.\.venv\Scripts\python.exe .\tools\export_demo.py --size 7 --seed 7004
-```
-
-The exporter saves a looping GIF, an H.264 MP4, a final-frame PNG, and a JSON summary in `docs/media/`. It renders the actual solver trajectory without opening or recording your desktop. Use `--output <folder>` to save elsewhere. The MP4 files can also be uploaded to a LinkedIn post.
-
-## Earlier examples
-
-```powershell
-.\.venv\Scripts\python.exe .\learning.py
-.\.venv\Scripts\python.exe .\simulation.py --wall
-.\.venv\Scripts\python.exe .\learning.py --navigation
-.\.venv\Scripts\python.exe .\simulation.py --navigation
-.\.venv\Scripts\python.exe -m archive.robot_sim
-```
-
-## Setup and checks
-
-The project uses Python's standard library. Python with Tkinter is required for the animations. On a fresh machine with Python installed, create an environment:
-
-```powershell
-python -m venv .venv
-```
-
-Run the checks:
+## Tests
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The suite covers geometry, sensor rotation, goal features, action masking, collision handling, learning updates, saved models, backtracking, cycles, move limits, held-out data, and animation wiring. Importing a module does not start training or open a window.
+There are 37 tests covering the earlier exercises and the maze solver, including backtracking, cycles, blocked moves, model loading, and keeping training layouts out of evaluation.
 
-## Completed 2D scope
+## Earlier demos
 
-- [x] Learned wall stopping and room boundary avoidance.
-- [x] Procedural connected mazes with internal walls and destinations.
-- [x] Goal-aware Q-learning and saved model loading.
-- [x] Explicit exploration memory and dead-end backtracking.
-- [x] Fresh random maze on each normal run, with fixed-seed replay.
-- [x] Smooth 2D animation with adjustable speed, maze size, start, goal, and solver mode.
-- [x] Unseen-seed/layout evaluation and conventional baselines.
-- [x] Tests and reproducible run instructions.
+```powershell
+.\.venv\Scripts\python.exe .\simulation.py --wall
+.\.venv\Scripts\python.exe .\simulation.py --navigation
+.\.venv\Scripts\python.exe -m archive.robot_sim
+```
 
-The point robot has exact cell localization and deterministic moves. Recurrent neural policies, noisy localization, physical wheel/PID control, 3D MuJoCo simulation, and embedded hardware are future stages, outside this 2D milestone.
+The original stopping and room learners can be run with `learning.py` and `learning.py --navigation`.
 
-Local `.venv`, caches, temporary files, and recovery copies in `.backups/` are excluded from Git.
+## Export a clip
+
+The exporter needs two optional packages:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+.\.venv\Scripts\python.exe .\tools\export_demo.py --seed 7001
+```
+
+It saves a GIF, MP4, final PNG, and JSON summary to `docs/media/`. Use `--output <folder>` to choose another location.
