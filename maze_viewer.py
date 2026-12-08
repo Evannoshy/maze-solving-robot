@@ -1,4 +1,5 @@
 import argparse
+import secrets
 from pathlib import Path
 from time import sleep
 from tkinter import TclError
@@ -41,7 +42,7 @@ def draw_maze(maze, cell_size):
             draw_wall(pen, left, bottom, right, bottom)
 
 
-def animate_maze(maze, result, delay=0.05):
+def animate_maze(maze, result, delay=0.4):
     screen = turtle.Screen()
     screen.setup(900, 760)
     screen.title("2D maze solver - " + result["mode"])
@@ -109,12 +110,24 @@ def animate_maze(maze, result, delay=0.05):
         else:
             robot.pencolor("royalblue")
         robot.setheading(pose["heading"])
-        screen_x, screen_y = screen_position(pose["x"], pose["y"], rows, cols, cell_size)
-        robot.goto(screen_x, screen_y)
         detail.clear()
         detail.write(f"Move: {move_number} | Action: {pose['action']} | Decision: {pose['source']}")
-        screen.update()
-        sleep(delay)
+
+        previous_pose = result["trajectory"][move_number - 1]
+        start_x, start_y = screen_position(previous_pose["x"], previous_pose["y"], rows, cols, cell_size)
+        end_x, end_y = screen_position(pose["x"], pose["y"], rows, cols, cell_size)
+        if delay == 0:
+            frames = 1
+        else:
+            frames = 10
+
+        for frame in range(1, frames + 1):
+            progress = frame / frames
+            screen_x = start_x + (end_x - start_x) * progress
+            screen_y = start_y + (end_y - start_y) * progress
+            robot.goto(screen_x, screen_y)
+            screen.update()
+            sleep(delay / frames)
 
     detail.clear()
     detail.write(
@@ -129,14 +142,14 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(description="Run the learned-ranking 2D maze solver.")
     parser.add_argument("--maze", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--size", type=int, default=7)
-    parser.add_argument("--seed", type=int, default=7001)
+    parser.add_argument("--seed", type=int, default=None, help="Omit for a fresh maze, or supply a seed to replay a layout.")
     parser.add_argument("--start", type=int, nargs=2, metavar=("X", "Y"))
     parser.add_argument("--goal", type=int, nargs=2, metavar=("X", "Y"))
     parser.add_argument("--heading", type=int, choices=[0, 90, 180, 270], default=0)
     parser.add_argument("--model", type=Path, default=default_model_path())
     parser.add_argument("--mode", choices=["learned_memory", "learned", "memory", "goal_memory"], default="learned_memory")
     parser.add_argument("--max-moves", type=int)
-    parser.add_argument("--delay", type=float, default=0.05)
+    parser.add_argument("--delay", type=float, default=0.4, help="Seconds per cell move; the default is 0.4.")
     parser.add_argument("--headless", action="store_true")
     args = parser.parse_args(arguments)
     if args.size < 2 or args.delay < 0:
@@ -144,8 +157,13 @@ def main(arguments=None):
     if args.max_moves is not None and args.max_moves < 0:
         parser.error("The move limit cannot be negative.")
 
+    if args.seed is None:
+        maze_seed = 1000000 + secrets.randbelow(2000000000)
+    else:
+        maze_seed = args.seed
+
     q_table, training = load_or_train_maze_model(args.model)
-    maze = create_maze(args.size, args.size, args.seed)
+    maze = create_maze(args.size, args.size, maze_seed)
     if args.start is not None:
         maze["start"] = tuple(args.start)
     if args.goal is not None:
@@ -155,6 +173,7 @@ def main(arguments=None):
     except ValueError as error:
         parser.error(str(error))
     oracle_moves = len(shortest_path(maze, maze["start"], maze["goal"])) - 1
+    print("Maze seed:", maze_seed)
     print("Mode:", result["mode"])
     print("Model training grid:", training.get("rows"), "x", training.get("cols"))
     print("Result:", result["reason"])

@@ -1,0 +1,11 @@
+{
+  "size": 7,
+  "seed": 7001,
+  "mode": "learned_memory",
+  "seconds_per_cell": 0.4,
+  "duration_seconds": 15.8,
+  "moves": 32,
+  "backtracks": 3,
+  "collisions": 0,
+  "success": true
+}

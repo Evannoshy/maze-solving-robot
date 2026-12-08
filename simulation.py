@@ -141,13 +141,13 @@ def run_navigation_simulation():
 
 if __name__ == "__main__":
     try:
-        if "--maze" in sys.argv:
+        if "--navigation" in sys.argv:
+            run_navigation_simulation()
+        elif "--wall" in sys.argv:
+            run_simulation()
+        else:
             from maze_viewer import main as run_maze_viewer
             run_maze_viewer(sys.argv[1:])
-        elif "--navigation" in sys.argv:
-            run_navigation_simulation()
-        else:
-            run_simulation()
     except turtle.Terminator:
         print("Animation window closed.")
     except TclError as error:
