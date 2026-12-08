@@ -166,7 +166,7 @@ The model file stores scores, feature names, training settings, and layout finge
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-There are 37 tests covering the earlier exercises and the maze solver, including backtracking, cycles, blocked moves, model loading, and keeping training layouts out of evaluation.
+There are 37 tests covering the earlier exercises and the maze solver, including backtracking, cycles, blocked moves, model loading, and keeping training layouts out of evaluation. The [test workflow](https://github.com/Evannoshy/maze-solving-robot/actions/workflows/tests.yml) runs them on Windows and Linux, along with a saved headless maze case, on each pull request and push to main.
 
 ## Earlier demos
 
