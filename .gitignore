@@ -14,3 +14,7 @@ __pycache__/
 # Operating-system files
 .DS_Store
 Thumbs.db
+
+# Local recovery copies and temporary model files
+.backups/
+*.tmp

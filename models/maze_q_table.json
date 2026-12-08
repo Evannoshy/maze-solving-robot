@@ -1,0 +1,2471 @@
+{
+  "schema_version": 1,
+  "state_features": [
+    "front_open",
+    "left_open",
+    "right_open",
+    "back_open",
+    "goal_forward_sign",
+    "goal_left_sign"
+  ],
+  "actions": [
+    "forward",
+    "left",
+    "right",
+    "back"
+  ],
+  "training": {
+    "episodes": 10000,
+    "rows": 5,
+    "cols": 5,
+    "seed": 42,
+    "pool_size": 128,
+    "maze_seed_start": 1000,
+    "maze_seed_end": 1127,
+    "training_layout_signatures": [
+      "c6195863091e40b49a3effa195b8d125bc42a764313c08f73f63e01ec129d651",
+      "ea083e7ddad614f976f0f18d626fc999b3c68093364beb34689c95c3b24b22e9",
+      "6f356de61ac864b369029bab51c6bd9719e61b39639897e3f05171ac95bd0fde",
+      "31f42a3c5381f53fe6608f3acb49ab3c430ccb067cf67109d39d18266ef0c61d",
+      "afaa48a20a6d750cace9a2f9de56aad46fdf7e67212c3b95176ca7a00991f747",
+      "bb93dd8357e48abd1c436319c9f4105af08b3f7e4efc4103b84a3bef8c00d92d",
+      "175f4cfbfcade775c4d71fb9003d9c3ee6858e64134dcb3ffc3e4bb4d23fd0ee",
+      "cdb815783336ba23e9ddf4bed7fc4df39253735e899409bc67f36fb125788fc4",
+      "177f351b1e4ae33cf0405d487b567c6f1c52e0f4d91f0b401a167f131e55f574",
+      "0b0fde7f70aa50d2e09a576bd838b7e0743d83df91cc67631e9f5dbff000e8a5",
+      "d4e68e0209834289c2722f1f13c7059860d9fc34eb4bf0019be20cf9da2f191c",
+      "44e75cf86e9d3f6c11956f196800a716fb9623861c36e6b7684e45d5f40a51e6",
+      "9edf410e2529aa2084b5c4f2db1db87f079d00b48d8cf65df7c22e486da05ba2",
+      "defbd98720b26d543f81a0c0d668d6c82f4c568c535d8d099c1b7422e57ac799",
+      "60d47c0dea38f78e57b6170ee598419b47c224fd8096622b3f7ef6f88a92ca0e",
+      "d989c99cc707c9ce40c219b4b6146330966cd93c0c5037685542ad6768b7207a",
+      "b20fb62cf06dc2481d50c178343a4220efb1ca0d35740c6f3a96d092fc80b9d7",
+      "4eca6d4598b6e618b7611b57529e23fecbeb3c55fb416f487df45f4ed5749869",
+      "8c42b2505d96208218991481c0eac469f1618c2de2cfc5d0191f3529e9969728",
+      "71f40efc46ef6b34987642ec500ffb04bd8df6b0dacf8a8598e2738d4a876b71",
+      "ca1ace5ff46bf2cf2e0bd3275ea947e6e74075f57f7071570dbefc2a44c84cbb",
+      "b64c540ad65a03f4ba77757aafbc941add01eda652511fb09d707f435eec9816",
+      "033ba5f22eb7709b0d350a697204aada8f4c82d61754142096af0768f7a6b540",
+      "595e8b39eaaacffc28e195d66a99cdcd6e7510a46a8511ab4ce299006e81285c",
+      "c7a4d82078d7a6aefb19f3d6df32423f9b9db8ad75f62926dc9f7cada9b5abec",
+      "2c634e12aa5a98033ce5234446e638605f7eea87ea578464c3f975d476a19959",
+      "114e0b858874d821230d1a3c5588d71cd81efa82b99d66b78ed31e1267a4b9bb",
+      "e216463ef933059af0bc82a43bf048ee4b4dc138c766d452f98e7a485dbd13e5",
+      "f997df0724a8f8b8422b0dbe20d48c9abfa6d06c7e37ffcaf3e2738e488e6a85",
+      "56fd2d3b37f6efdac22bf24ac702054a45c934a3717b9517b630adf82894acea",
+      "8a17ed99a194c68d1940cedc88ac86521422d310ef687f93c9e316bfe6de2cec",
+      "a74b9b49cbbd37634d76e36039eff0a1b332b5746f40583cf366a41300cdb5c5",
+      "685c0cc26cf1c4278264ae6487c86a5fe25d3011da90ebd3a44d81d781a96de7",
+      "05727e2d03ab810d1f1e9c5fe4e470a9a0894b6346806d3b0b600637c6027f65",
+      "3359138529b91a76f96260bb5a136b1148ecb6e67af5d202dc24c301142def60",
+      "139169aaf25e4626f0b530db21b6130ff500caa6e61b4a3bd8eba70853e592a7",
+      "ce3cb11d74fde9fff728e650ef13d9d7a6e9f67855be623c4550c3f4fc201f72",
+      "f0fa953eaf410e7de50e8040832997c171a8368aacbc745600d1cfa4dea481df",
+      "34bcf5155bd41273ea6bf431299762585efe3c587229b64a0facfe63008670de",
+      "d89bb2474051ff27d042ea3eff8eece35e657c2c39f656a58fd10b7bdc5a4c39",
+      "22082fd7149cfb7d34dc63d8a7d31fa380a3211b396ac69d1cd1d3bc4c25aa4c",
+      "37b727c992041d4fc2e3d54a29364fe85fba6177472d980963749615c42be064",
+      "21b933af3430ec97b3b745126f75fb38ed459296904261f3fd1b0b5d06a82b2a",
+      "0bc540cf08cbdd4a1fefb27b22e73c1b7068f587e7296511938223aff6b2c441",
+      "d41487c721157280e28968262b990199e18932b0d630d938433e82a9171f2c76",
+      "3ca489ddfe2b690ad922a9abf7a89b90285fc513f36025a6aaed3113c371ae10",
+      "2eb7be38f88b6a35f5e5eaa976c4d9513e790a6a08b9c04627615124a3ec9cda",
+      "1e561df2ad39a3a74d4d93277aeffa8c471b0c3430efe0f0778f2be78de6ca5c",
+      "c765f11ab09917b22e990e305f4c8eb6c6a2bba3487416bf254a7413159ac33e",
+      "743c28a9efa72515231374c1b27743ab0a5841bfc8588836534e853a6d17f8da",
+      "c9decb1cd5b76a71a645aff8d472c7c34d23b4ed2e7055b470dbf9af27df8b84",
+      "e2ed658df66d5db6ba0944da4ee7ec336e93721c57840e45d3b77a59c0b3274a",
+      "06c71c2a987962474e872d0027ac1e8c5d976b3d7d2d7abb70e67a281bfdc4e3",
+      "8be05e7045c78e53dd4959d8d20e6ce5673ab94ce9779fe08b2fb10c7143ec06",
+      "e75bc643278b7869d9c58105ea8281b5990c79b581274e46461f31270a45d27f",
+      "bae02906d145a5735f9ddba2b88ddd5a478be9072da992621098f9364167391a",
+      "e64be23c13434a3cdaeed2ae035b523cc1faad5438cf1034768bb5873b26dcc3",
+      "efe640116e5f6a7c5e1ed4e9285204335e15915aaf0f9fed1516e144acfb2e50",
+      "8279b537ffc3154c8c4922bc7d5f3a15f72ca9d786b077dc8b18db67cc13ce3e",
+      "dec5b08b36d7cba55ba1996824506bf6e3213d49ea02a8412a724b0fd93b027e",
+      "3da5d83c31d64825e1ea6f48fd08f099bb9678287485476612d0be20e0ed8b66",
+      "0e008913b43a96972405297d9d05e9e528064852ccb0f9ad073631c76c71d6ee",
+      "2ef66e7571c9e005282012bb22bd2afcdf75f0f3e7ecfe44cf3422f9e84c9dbd",
+      "174fdbc146af22de1af6f2e9868371e8c98e0b2f4c709b7cbb5a35e1e3550c84",
+      "a5a11f6618ce5e9008096df2e67e113699d7843eea034c3f48e76cbb449983a6",
+      "12bbeeff049abffcce4f8b7c5788b192792dd59ba09f87e3b17dc53cdac54ea0",
+      "b1e102d3c6f192499816ae34747e185e2e1c4802e7abd68400905d0fa811036c",
+      "1f612c012acddd2e387ca7aa22dcb5bd8c0b0b5020d57a7854de3f94d0fcfb14",
+      "47d5a3f5db279324eff3edc2ed866ea680557c12ec0bf81f8450d1d207013511",
+      "b09ccb704eeded9ed58a4cacbd35c0af1e3413b46132d8322dcec38ae4efde95",
+      "1cce845f9a6383d198972406bb49a238f9d3c4d31f788365e7711ab4e772c8f0",
+      "cc51ea1eeb614b64917fd9696738be93df07ec1d4ec20a317a816292dc202d35",
+      "b6dcf82dc5ea91e6f11f2fcf6d6abd9eb92d100f216e1a8e69dc22bdafa17200",
+      "616dc2ac126d7d33747dfcd179bb8e1c79732839a2ffa77e15ed5e70fcca8d6c",
+      "d46fce0e5fac263e80c4994c2611ca07855608bce555f9bf9b60dd32d3cd41e0",
+      "c33d2a0c596f43443ebe12a3076ca11d158b4786dc95d102e7c09be2f3e70f05",
+      "cdf3bf0befd31ca533aabc0659c94ea68ad475999a5b3278118dd1953392276f",
+      "648045a2c39272821c2e6d66c75fdf5c24e288431ae13f1e9e4aaad30959484a",
+      "950212ab92096c1ed159b2b855341980f96f3079ad9d0e41c094102e0ad0fc88",
+      "b97c496644c0323857c76143b1ce38a1b3a6360b5aab6f1d2ddd267bd3e33c56",
+      "482c50686d68e6093a85845e810a1c9fbb72abbcb94c3576f05b8922a3f42d55",
+      "e905187432d901202c36e4fbabdc6b106d1f77ad1334637bba94da887d86f14a",
+      "8e620976fc0efb3f64cee9f824ee2590d75c37e42e8fde210487a4182f7ac21f",
+      "946781986a9259811a9b1b074946f7c3228d9e17d3646709d8ffb800561a2cfc",
+      "38bc79d3691cec645c48c431fa2cc874868a54a0750c50e6b1ced307c89c31d7",
+      "58c1763a34f57872d184c6ce21fff839aea9be5434b94842b01225c4808d8e09",
+      "8e619eac29dddd7966276d940997bee5c042b3eb0e3f5eea2c4d789545deb700",
+      "f706e216e59820e20363de672d2fce49c810f7d3e2dd6059133f50bb3404bee7",
+      "591304cf07480d50a759440ad6a943eaa8f0f4b0961f6559548578a1c80fc4ce",
+      "059e6b30ac980ad685b6ce5eda857b797bbce9aba5518b39db4d70b778ad8e52",
+      "4e4c372f5a5e121fa4e82369ea0b2031471b7d3ecf536265a177b68dba85412b",
+      "e5da35277c00ae22b59ec1e31a1aa7fa2588d4126d1e2f07e9f35a5bbf53ca40",
+      "40d2dd8dee82612f4535b93e1ea2b5c055210d37186d8b73e3dd11f522b43123",
+      "771b673d9f4f1ff423172dca3b02bf5538404ad4c72e8ba64c7d67628c0b7fc3",
+      "1f651910117d575112c32ad4cbf0d0758f551501a7ca1f454877fb2c26d011bb",
+      "7b921b7572b866ce07188cc284b142f5b1b16c8a44f775346fc5b135b99866f3",
+      "d2cdeae3e1121a8d40788e42f48edab3e13b7454ad67399a93fcd60023396afc",
+      "42b54b6f288e107fc5adef0bb36cf9953602b8e7a9e4474b88668946671dcfa0",
+      "2b98dd6d27aaea79f89eb548375ee64035ca3c74a94de9a749978985e7440ac5",
+      "de3f02dadb201ef35b8b07e665f388884f6984e285e24d008ce2e1ebc04f3bfc",
+      "f35e1100436cd8ab0a1344cea728789744078e72743bace3e7822066ef6386a4",
+      "0bae190cc0ea2ff2c0daa809e786c9f8178ce8f2a205abeb4752f6223ca74806",
+      "397f672d590995455ec56af5439c6087b1bdc41073586beee8364ca8ed2fb8ef",
+      "5ddb1f20c4792a7ebf5dc354d1c7b5a65360f5e19b45f4eaf2317008c2beecae",
+      "687f2f001130804c82b4fb5036c117f6571b9249e31d225e597bea7cf93f88a8",
+      "90e623b199eb53f1121990df5abb7331f7e2e89600f9dc853bfb2232cd49f1b4",
+      "e5e00b01c487a3107854a9226df4ab8de9054e18f19f6b71f85d3caeabbce811",
+      "99b3793ec22bd9f10c8f1709f35c24d6fc16651fa498779f64856f3f39dafca4",
+      "1ed1f97087de763859cd57d9d26a13f1f9b121347ea71330a4ff94ccb07a8c3b",
+      "00cb18026c0ae4663ad21627a1f8fe19beed76c0942695dfe0f76406e570c37c",
+      "4d70ac26ddb4fa69d3e2a0f849550b4fe4fc86c32f67d0fdfb19e3bbff465e3c",
+      "3a6ea1afda2f9c1deceeb00ebc47b8855a36bd4fe8d03291917779305748c5bb",
+      "01d69d3a945bd7a942fd89c7048af25f3d5a8c5b422f6a060d3ee4a46cbd30be",
+      "e9a059398d9398e2f0960f96f0194690ce835382f4a861a9b55073e251a07633",
+      "1813901589329c375484103e3498ddc1bb33b33ccdd4d7fa87760f23a29213b5",
+      "668cd28386eae0cea2e532657c6dd425fcadac55adfcadf1f18bdca29f60a012",
+      "0c2b1073d274a3ede2a203a86372942e64ed99ed7af5efa9a315d8efe72f250e",
+      "379a55a1e82549fe1fce94a39535e884dac27063eba3187b8531e9e5a77810bc",
+      "024db75a7d3dbfc0d7a670e2130fb24abfeffb42f17e5b2b2b7e107dadc1c163",
+      "fee0ef55d89b9ad402f55e1b75535cd659c3a5f5ec33b761c6fe528d1e230cea",
+      "d2f08042c4ca9100a4aeb43eea983229d01bba55c830c8e89c912a323e65d2e4",
+      "6627dbf98f2be34a2f9bc4ff5514fb0238630cd6d795a7ad4ef573144a42500d",
+      "70b48f26f9ae2bc85529d412d967493a01c02d12556cb96a341aecc656142897",
+      "85b0ba8b180e2b430e3032e4d815b3676ac0fb4d6ff1bd38c443095d529b50e9",
+      "8ec908d26026e4da05ef6905787dc9ea6eaa969535efa3fbce2abcf2a0fc2e42",
+      "5dba5deffcff7c14ae14a4a72a565337ba1137ed176f48d784b8d06d300eb768",
+      "da8affa543ff3478157173a9b6c801f29f6a574b432d66ce42b3a3710365cb3b",
+      "5481ff8388def130a8d487d87f8feddb937b112de9ad284b352eb727b910edc7"
+    ],
+    "generator_version": 1,
+    "reward_version": "goal_progress_v1",
+    "max_moves": 100,
+    "goals_reached": 6597,
+    "collisions": 0,
+    "timeouts": 3403,
+    "learning_rate": 0.1,
+    "discount_factor": 0.95,
+    "final_epsilon": 0.1
+  },
+  "q_table": [
+    {
+      "state": [
+        false,
+        false,
+        false,
+        false,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        false,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        false,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        false,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        false,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        false,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        false,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        false,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        false,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        true,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.6425442242480219
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        true,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.14388658435629328
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        true,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.12195032810997906
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        true,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": -0.1355656718745507
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        true,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        true,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": -0.1502572551442587
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        true,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.51749527904206
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        true,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": -0.0467251791392927
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        false,
+        true,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": -0.040304814030809114
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        false,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 1.613556410371143,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        false,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.7311439667662394,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        false,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 1.0323981050257995,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        false,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 5.859105174183351,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        false,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        false,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.857753849623069,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        false,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 1.7067658058139252,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        false,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.965831016014163,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        false,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.8391541232881,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        true,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 1.262523274589095,
+        "back": 0.3538953363608065
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        true,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.18585305391481174,
+        "back": 0.13247151870210774
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        true,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.05159380720763758,
+        "back": 0.1110134577852957
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        true,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 2.6535081226434243,
+        "back": 0.27173823283463594
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        true,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        true,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": -0.08297075010606979,
+        "back": -0.012786196022892826
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        true,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.7012584911388522,
+        "back": 0.38762366457415387
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        true,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": -0.06274667291469115,
+        "back": -0.08165837145628636
+      }
+    },
+    {
+      "state": [
+        false,
+        false,
+        true,
+        true,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": -0.13920551887335822,
+        "back": 0.08391293489121891
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        false,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 1.0141870519687661,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        false,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.9852214939660283,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        false,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 1.715833491098653,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        false,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 1.2461981250109089,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        false,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        false,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 5.8707845363625495,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        false,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.8222467366576358,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        false,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 1.2648651429215532,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        false,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 1.6360503990782722,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        true,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.06432644038446429,
+        "right": 0.0,
+        "back": 0.5792101002047674
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        true,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.44030336413156335,
+        "right": 0.0,
+        "back": 0.27989956174219577
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        true,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.642245988352344,
+        "right": 0.0,
+        "back": 0.3323272066438332
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        true,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": -0.12251542376340627,
+        "right": 0.0,
+        "back": 0.00959528135799705
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        true,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        true,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 3.200116203421084,
+        "right": 0.0,
+        "back": 0.34651347915490127
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        true,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": -0.032426200207636216,
+        "right": 0.0,
+        "back": -0.13093296992283296
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        true,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.19467966290389047,
+        "right": 0.0,
+        "back": -0.09801338188314762
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        false,
+        true,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 1.1306916430813976,
+        "right": 0.0,
+        "back": 0.09477082514753069
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        false,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.9709344410114498,
+        "right": 1.0364337754040454,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        false,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.6814540008555884,
+        "right": 0.6805751815542203,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        false,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 1.601313411267057,
+        "right": 1.323103989526649,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        false,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 1.4337193955361172,
+        "right": 5.749859062148611,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        false,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        false,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 5.640692382898726,
+        "right": 1.275363914346129,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        false,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 1.291736595070085,
+        "right": 1.4458502163749583,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        false,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 1.072373609591414,
+        "right": 0.967479457954576,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        false,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 1.1431442200475104,
+        "right": 1.2918852761904203,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        true,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.18549237789137035,
+        "right": 0.18557868056713644,
+        "back": 0.2340788388024095
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        true,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.5243214369207706,
+        "right": 0.3610394304473171,
+        "back": 0.3923537770555266
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        true,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.7877827316385966,
+        "right": 0.3179578537412231,
+        "back": 0.29275212377376064
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        true,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.8183664652968351,
+        "right": 3.1860660345898744,
+        "back": 0.8050249869058945
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        true,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        true,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 6.31762517675623,
+        "right": 0.8446829103311891,
+        "back": 1.2334215840111786
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        true,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.3943121283634556,
+        "right": 0.38186444756264865,
+        "back": 0.3955946011141739
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        true,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.3502419415092251,
+        "right": 0.34641609468168316,
+        "back": 0.3385983972752415
+      }
+    },
+    {
+      "state": [
+        false,
+        true,
+        true,
+        true,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.7805205243002864,
+        "right": 0.614114255261622,
+        "back": 0.6374763817696588
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        false,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.9609465255318842,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        false,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.7844454163247847,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        false,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.9248745654649471,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        false,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 1.0356480843118123,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        false,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        false,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.9295475434251953,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        false,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 1.9747713636478716,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        false,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 6.58623693684064,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        false,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 1.7894216345640779,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        true,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.3101731772921449,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0958624485687859
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        true,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.14777834507361098,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.22480034074409067
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        true,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.1456151889774266,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.6278062710493845
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        true,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": -0.07695499532022859,
+        "left": 0.0,
+        "right": 0.0,
+        "back": -0.09314594312827133
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        true,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        true,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": -0.010562911586273684,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.04798684319612899
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        true,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 1.1751954064860315,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.06779663790672306
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        true,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 1.9214781214067078,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.9117454257325901
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        false,
+        true,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 1.046151391586207,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.16270068003106938
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        false,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 1.3784822591405221,
+        "left": 0.0,
+        "right": 2.3931188545347046,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        false,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.9235856554954444,
+        "left": 0.0,
+        "right": 0.908278618947886,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        false,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.8086210210030084,
+        "left": 0.0,
+        "right": 0.8839567576781947,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        false,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 1.062076067176584,
+        "left": 0.0,
+        "right": 3.900514954284806,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        false,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        false,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.6132389795697593,
+        "left": 0.0,
+        "right": 1.1707579975695501,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        false,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 1.1179489741584787,
+        "left": 0.0,
+        "right": 1.0506222453968772,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        false,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 3.1584966540425334,
+        "left": 0.0,
+        "right": 1.4867837500844727,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        false,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 1.8291697518316978,
+        "left": 0.0,
+        "right": 1.195760656720471,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        true,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.23730926208574812,
+        "left": 0.0,
+        "right": 0.29528503348597024,
+        "back": 0.24620703678230488
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        true,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 1.0809760373698438,
+        "left": 0.0,
+        "right": 0.8364775755028081,
+        "back": 0.7634802861231251
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        true,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.47541617610961573,
+        "left": 0.0,
+        "right": 0.5344853988849573,
+        "back": 0.47814334344179765
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        true,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.7959906024855403,
+        "left": 0.0,
+        "right": 3.9483433115143916,
+        "back": 0.7846461716916917
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        true,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        true,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.35423059098982956,
+        "left": 0.0,
+        "right": 0.33652024390770513,
+        "back": 0.3685967816271421
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        true,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.8172191041525163,
+        "left": 0.0,
+        "right": 0.48692017059457415,
+        "back": 0.39877860168721013
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        true,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 3.66483744053368,
+        "left": 0.0,
+        "right": 0.7919573325588464,
+        "back": 0.7874030594082613
+      }
+    },
+    {
+      "state": [
+        true,
+        false,
+        true,
+        true,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 0.5167490826635883,
+        "left": 0.0,
+        "right": 0.5082845255857877,
+        "back": 0.5066337739007222
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        false,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.8511250504841823,
+        "left": 0.9284020114005817,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        false,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.9137619342721932,
+        "left": 0.8830444488831962,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        false,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 1.0472988314797471,
+        "left": 1.3486856563429355,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        false,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 1.006115108931,
+        "left": 0.9114011798825449,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        false,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        false,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 1.199027285513287,
+        "left": 4.934268627751782,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        false,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 1.5173326253453707,
+        "left": 1.054485339950947,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        false,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 2.801425334941921,
+        "left": 1.1741337983065565,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        false,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 1.0705217476726878,
+        "left": 1.0094752787474173,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        true,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.38654481380649663,
+        "left": 0.5173248809226207,
+        "right": 0.0,
+        "back": 0.42950681665352175
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        true,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.5780014148479531,
+        "left": 0.6805239542725741,
+        "right": 0.0,
+        "back": 0.5914707390907353
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        true,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.26846927510821383,
+        "left": 0.571384305227338,
+        "right": 0.0,
+        "back": 0.261632238146153
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        true,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.36199314308985364,
+        "left": 0.3807726165138966,
+        "right": 0.0,
+        "back": 0.38263132264275845
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        true,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        true,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.6051952390958429,
+        "left": 0.5120850899627148,
+        "right": 0.0,
+        "back": 0.4969003547161967
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        true,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.6206023100276354,
+        "left": 0.5670170417178241,
+        "right": 0.0,
+        "back": 0.5808974692251682
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        true,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 3.6936963349419756,
+        "left": 0.9177199620119443,
+        "right": 0.0,
+        "back": 1.1770777437095727
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        false,
+        true,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 0.481225634426302,
+        "left": 0.4465805612783267,
+        "right": 0.0,
+        "back": 0.378932521374681
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        false,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.8654147625732554,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        false,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        false,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.45149610526117556,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        false,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.320546366319454,
+        "left": 0.2399983918105003,
+        "right": 5.476763771130759,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        false,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        false,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.07040823085542522,
+        "left": 5.8358156393967136,
+        "right": 0.6203842922473694,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        false,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 1.7309851331983528,
+        "left": 0.7985372662019594,
+        "right": 1.1313718332918585,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        false,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 5.600771877223238,
+        "left": 0.7809467846219055,
+        "right": 0.6571977390001147,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        false,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 1.0687224271652602,
+        "left": 2.00285094028827,
+        "right": 1.063350931872263,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        true,
+        -1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        true,
+        -1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        true,
+        -1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        true,
+        0,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        true,
+        0,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        true,
+        0,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        true,
+        1,
+        -1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        true,
+        1,
+        0
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    },
+    {
+      "state": [
+        true,
+        true,
+        true,
+        true,
+        1,
+        1
+      ],
+      "scores": {
+        "forward": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "back": 0.0
+      }
+    }
+  ]
+}
