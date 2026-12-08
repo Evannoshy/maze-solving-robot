@@ -4,6 +4,10 @@ A working 2D maze-solving simulation built with small Python functions, dictiona
 
 The main solver combines **Q-learning action rankings with explicit exploration/backtracking memory**. It knows the goal coordinate and its ideal simulated cell pose. Its action selector receives local corridor readings and memory, not the global wall map.
 
+## Learning report
+
+[Read my learning journey (PDF)](docs/learning-report.pdf): a first-person account of what I tried, where I got stuck, and what I learned while building the simulation. It follows the progression from wheel motion and Python dictionaries to Q-learning, maze exploration, and questioning what the learned algorithm actually contributes. The 51-page black-and-white report includes nine diagrams from real project data, with all 86 functions and 37 tests explained in reference appendices. It documents revision `27b4c23` and includes fixed source links.
+
 ## Demo clips
 
 These are rendered replays of complete runs from the included model, at 0.4 seconds per cell. They use the same maze generator and solver as the interactive simulation; no moves have been removed. Blue shows exploration and orange shows memory backtracking.
